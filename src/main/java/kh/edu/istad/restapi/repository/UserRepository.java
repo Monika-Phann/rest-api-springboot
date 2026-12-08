@@ -1,31 +1,27 @@
 package kh.edu.istad.restapi.repository;
 
 import kh.edu.istad.restapi.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
-@Repository // Refer data access object implementation
-public class UserRepository {
+@Repository
+public interface UserRepository extends JpaRepository<User, UUID> {
 
-    private final List<User> userData;
 
-    public UserRepository() {
-        User usr1 = new User(UUID.randomUUID(), "admin", "qwer", "Administrator");
-        User usr2 = new User(UUID.randomUUID(), "manager", "qwer", "Manager");
-        User usr3 = new User(UUID.randomUUID(), "editor", "qwer", "Editor");
-        User usr4 = new User(UUID.randomUUID(), "customer", "qwer", "Chan Dara");
-        userData = new ArrayList<>();
-        userData.add(usr1);
-        userData.add(usr2);
-        userData.add(usr3);
-        userData.add(usr4);
-    }
+    List<User> findByFullNameContainingIgnoreCase(String keyword);
 
-    public List<User> select() {
-        return userData;
-    }
+    Optional<User> findByUsername(String username);
 
+    boolean existsByUsername(String username);
+
+    List<User> findByFullNameStartingWith(String prefix);
+
+    List<User> findByUsernameOrFullName(String username, String fullName);
+
+    Collection<Object> select();
 }

@@ -13,11 +13,11 @@ public interface UserService {
 
     UserDto getById(UUID id);
 
+    UserDto getByUsername(String username);
+
     UserDto addNew(UserAddDto userAddDto);
 
     UserDto updateById(UUID id, UserUpadateDto userUpadateDto);
 
-    // Define business logic
     List<UserDto> getAll(String keyword);
-
 }

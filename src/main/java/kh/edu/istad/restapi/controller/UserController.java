@@ -3,7 +3,6 @@ package kh.edu.istad.restapi.controller;
 import kh.edu.istad.restapi.dto.UserAddDto;
 import kh.edu.istad.restapi.dto.UserDto;
 import kh.edu.istad.restapi.dto.UserUpadateDto;
-import kh.edu.istad.restapi.model.User;
 import kh.edu.istad.restapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,7 +18,6 @@ public class UserController {
 
     private final UserService userService;
 
-    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/{id}")
     public UserDto updateById(@PathVariable UUID id,
                               @RequestBody UserUpadateDto userUpadateDto) {
@@ -28,27 +26,29 @@ public class UserController {
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public void deleteBtId(@PathVariable UUID id){
+    public void deleteById(@PathVariable UUID id) {
         userService.deleteById(id);
     }
 
     @GetMapping("/{id}")
-    public UserDto getById(@PathVariable UUID id){
+    public UserDto getById(@PathVariable UUID id) {
         return userService.getById(id);
+    }
+
+    @GetMapping("/username/{username}")
+    public UserDto getByUsername(@PathVariable String username) {
+        return userService.getByUsername(username);
     }
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public UserDto addNew(@RequestBody UserAddDto userAddDto){
+    public UserDto addNew(@RequestBody UserAddDto userAddDto) {
         return userService.addNew(userAddDto);
     }
 
     @GetMapping
     public List<UserDto> getAll(
-            @RequestParam(required = false, defaultValue = "") String keyword
-    ) {
+            @RequestParam(required = false, defaultValue = "") String keyword) {
         return userService.getAll(keyword);
     }
-
-
 }

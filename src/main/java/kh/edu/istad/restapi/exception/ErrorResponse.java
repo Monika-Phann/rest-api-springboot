@@ -1,4 +1,10 @@
 package kh.edu.istad.restapi.exception;
 
-public record ErrorResponse() {
+import java.time.LocalDateTime;
+
+public record ErrorResponse(
+        int status,
+        String message,
+        LocalDateTime timestamp
+) {
 }
